@@ -1,245 +1,266 @@
-/* ═══════════════════════════════════════════
-   Abhishek Sharma — Portfolio JS
-   Vanilla JS · Performance-optimized
-   ═══════════════════════════════════════════ */
-
-(function () {
+/* Abhishek Sharma — Portfolio interactions
+   Vanilla JS · accessible · reduced-motion aware */
+(() => {
   'use strict';
-
-  /* ── DevOps Loader ── */
-  const loader = document.getElementById('devopsLoader');
-  if (loader) {
-    const forceLoader = new URLSearchParams(window.location.search).get('loader') === 'true';
-    const mainElements = Array.from(document.body.children).filter(el => 
-      el.id !== 'devopsLoader' && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE'
-    );
-
-    // Run loader unconditionally
-    document.body.classList.add('loading');
-    mainElements.forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(15px)';
-      el.style.transition = 'opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1)';
-    });
-
-      const percentageEl = document.getElementById('devopsPercentage');
-      const statusEl = document.getElementById('devopsStatus');
-      const barFillEl = document.getElementById('devopsBarFill');
-      const ringProgressEl = document.getElementById('devopsRingProgress');
-      const toolsContainer = document.getElementById('devopsTools');
-      
-      const stages = [
-        { threshold: 0, text: '> initializing linux environment...', tool: 'Linux', posClass: 'pos-0' },
-        { threshold: 5, text: '> executing bash scripts...', tool: 'Bash', posClass: 'pos-1' },
-        { threshold: 10, text: '> configuring git repository...', tool: 'Git', posClass: 'pos-2' },
-        { threshold: 15, text: '> pulling from github...', tool: 'GitHub', posClass: 'pos-3' },
-        { threshold: 20, text: '> scanning with gitleaks...', tool: 'Gitleaks', posClass: 'pos-4' },
-        { threshold: 25, text: '> running tfsec analysis...', tool: 'tfsec', posClass: 'pos-5' },
-        { threshold: 30, text: '> linting terraform...', tool: 'TFLint', posClass: 'pos-6' },
-        { threshold: 35, text: '> loading terraform infrastructure...', tool: 'Terraform', posClass: 'pos-7' },
-        { threshold: 40, text: '> authenticating azure cli...', tool: 'Azure CLI', posClass: 'pos-8' },
-        { threshold: 45, text: '> deploying to azure...', tool: 'Azure', posClass: 'pos-9' },
-        { threshold: 50, text: '> configuring azure landing zone...', tool: 'Azure Landing Zone', posClass: 'pos-0' },
-        { threshold: 55, text: '> connecting aws resources...', tool: 'AWS', posClass: 'pos-1' },
-        { threshold: 60, text: '> configuring container runtime...', tool: 'Docker', posClass: 'pos-2' },
-        { threshold: 65, text: '> orchestrating kubernetes...', tool: 'Kubernetes', posClass: 'pos-3' },
-        { threshold: 70, text: '> deploying jenkins pipelines...', tool: 'Jenkins', posClass: 'pos-4' },
-        { threshold: 75, text: '> triggering github actions...', tool: 'GitHub Actions', posClass: 'pos-5' },
-        { threshold: 80, text: '> setting up prometheus metrics...', tool: 'Prometheus', posClass: 'pos-6' },
-        { threshold: 85, text: '> configuring grafana dashboards...', tool: 'Grafana', posClass: 'pos-7' },
-        { threshold: 90, text: '> attaching azure monitor...', tool: 'Azure Monitor', posClass: 'pos-8' },
-        { threshold: 95, text: '> compiling react frontend...', tool: 'React', posClass: 'pos-9' }
-      ];
-
-      let currentStageIndex = -1;
-      const duration = 4000;
-      let startTime = null;
-
-      function finishLoading() {
-        percentageEl.textContent = '100%';
-        barFillEl.style.width = '100%';
-        ringProgressEl.style.strokeDashoffset = 0;
-        document.getElementById('devopsLabel').textContent = 'SYSTEM READY ✓';
-        statusEl.textContent = '> DEVOPS ENVIRONMENT INITIALIZED';
-        
-        setTimeout(() => {
-          loader.classList.add('devops-loader--hidden');
-          mainElements.forEach(el => {
-            el.style.opacity = '1';
-            el.style.transform = 'translateY(0)';
-          });
-          document.body.classList.remove('loading');
-          setTimeout(() => loader.style.display = 'none', 800);
-        }, 600);
-      }
-
-      function updateLoader(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        let rawProgress = Math.min(elapsed / duration, 1);
-        
-        const progress = rawProgress * (2 - rawProgress) * 100; // easeOutQuad
-        const currentVal = Math.floor(progress);
-        
-        percentageEl.textContent = `${currentVal}%`;
-        barFillEl.style.width = `${currentVal}%`;
-        
-        const offset = 289.026 - (289.026 * currentVal / 100);
-        ringProgressEl.style.strokeDashoffset = offset;
-        
-        let activeStageIndex = -1;
-        for (let i = stages.length - 1; i >= 0; i--) {
-           if (currentVal >= stages[i].threshold) {
-               activeStageIndex = i;
-               break;
-           }
-        }
-        
-        if (activeStageIndex > currentStageIndex) {
-           for (let i = currentStageIndex + 1; i <= activeStageIndex; i++) {
-               statusEl.textContent = stages[i].text;
-               const stage = stages[i];
-               const toolEl = document.createElement('div');
-               toolEl.className = `devops-loader__tool ${stage.posClass}`;
-               toolEl.innerHTML = `<span>${stage.tool}</span><span class="devops-loader__tool-check">✓</span>`;
-               toolsContainer.appendChild(toolEl);
-               void toolEl.offsetWidth; // trigger reflow
-               toolEl.classList.add('visible');
-           }
-           currentStageIndex = activeStageIndex;
-        }
-        
-        if (rawProgress < 1) {
-          requestAnimationFrame(updateLoader);
-        } else {
-          finishLoading();
-        }
-      }
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-         finishLoading();
-      } else {
-         requestAnimationFrame(updateLoader);
-      }
-  }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── Mobile menu toggle ── */
+  /* DevOps-themed intro loader: visual simulation only, not a real deployment. */
+  const loader = document.getElementById('devopsLoader');
+  if (loader) {
+    const percentageEl = document.getElementById('devopsPercentage');
+    const statusEl = document.getElementById('devopsStatus');
+    const barFillEl = document.getElementById('devopsBarFill');
+    const ringProgressEl = document.getElementById('devopsRingProgress');
+    const labelEl = document.getElementById('devopsLabel');
+    const toolsContainer = document.getElementById('devopsTools');
+    const mainElements = [...document.body.children].filter(el =>
+      el.id !== 'devopsLoader' && !['SCRIPT', 'STYLE'].includes(el.tagName)
+    );
+
+    const stages = [
+      { at: 0, text: '> initializing linux environment...', tool: 'Linux', pos: 'pos-0' },
+      { at: 5, text: '> executing bash scripts...', tool: 'Bash', pos: 'pos-1' },
+      { at: 10, text: '> configuring git repository...', tool: 'Git', pos: 'pos-2' },
+      { at: 15, text: '> pulling from github...', tool: 'GitHub', pos: 'pos-3' },
+      { at: 20, text: '> scanning with gitleaks...', tool: 'Gitleaks', pos: 'pos-4' },
+      { at: 25, text: '> running tfsec analysis...', tool: 'tfsec', pos: 'pos-5' },
+      { at: 30, text: '> linting terraform...', tool: 'TFLint', pos: 'pos-6' },
+      { at: 35, text: '> loading terraform infrastructure...', tool: 'Terraform', pos: 'pos-7' },
+      { at: 40, text: '> authenticating azure cli...', tool: 'Azure CLI', pos: 'pos-8' },
+      { at: 45, text: '> deploying to azure...', tool: 'Azure', pos: 'pos-9' },
+      { at: 50, text: '> configuring azure landing zone...', tool: 'Azure Landing Zone', pos: 'pos-0' },
+      { at: 55, text: '> connecting aws resources...', tool: 'AWS', pos: 'pos-1' },
+      { at: 60, text: '> configuring container runtime...', tool: 'Docker', pos: 'pos-2' },
+      { at: 65, text: '> orchestrating kubernetes...', tool: 'Kubernetes', pos: 'pos-3' },
+      { at: 70, text: '> deploying jenkins pipelines...', tool: 'Jenkins', pos: 'pos-4' },
+      { at: 75, text: '> triggering github actions...', tool: 'GitHub Actions', pos: 'pos-5' },
+      { at: 80, text: '> setting up prometheus metrics...', tool: 'Prometheus', pos: 'pos-6' },
+      { at: 85, text: '> configuring grafana dashboards...', tool: 'Grafana', pos: 'pos-7' },
+      { at: 90, text: '> attaching azure monitor...', tool: 'Azure Monitor', pos: 'pos-8' },
+      { at: 95, text: '> compiling portfolio frontend...', tool: 'React / Web UI', pos: 'pos-9' }
+    ];
+
+    const required = [percentageEl, statusEl, barFillEl, ringProgressEl, labelEl, toolsContainer];
+    const canAnimate = required.every(Boolean);
+
+    const revealPage = () => {
+      loader.classList.add('devops-loader--hidden');
+      mainElements.forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      document.body.classList.remove('loading');
+      window.setTimeout(() => { loader.style.display = 'none'; }, 850);
+    };
+
+    if (!canAnimate || reducedMotion || new URLSearchParams(location.search).get('loader') === 'skip') {
+      revealPage();
+    } else {
+      document.body.classList.add('loading');
+      mainElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(15px)';
+        el.style.transition = 'opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1)';
+      });
+
+      let stageIndex = -1;
+      let start = 0;
+      const duration = 4000;
+
+      const finish = () => {
+        percentageEl.textContent = '100%';
+        barFillEl.style.width = '100%';
+        ringProgressEl.style.strokeDashoffset = '0';
+        labelEl.textContent = 'SYSTEM READY ✓';
+        statusEl.textContent = '> DEVOPS ENVIRONMENT INITIALIZED';
+        window.setTimeout(revealPage, 350);
+      };
+
+      const tick = now => {
+        if (!start) start = now;
+        const raw = Math.min((now - start) / duration, 1);
+        const progress = Math.floor((1 - Math.pow(1 - raw, 2)) * 100);
+        percentageEl.textContent = `${progress}%`;
+        barFillEl.style.width = `${progress}%`;
+        ringProgressEl.style.strokeDashoffset = String(289.026 * (1 - progress / 100));
+
+        const next = stages.reduce((idx, stage, i) => progress >= stage.at ? i : idx, -1);
+        if (next > stageIndex) {
+          for (let i = stageIndex + 1; i <= next; i++) {
+            const stage = stages[i];
+            statusEl.textContent = stage.text;
+            const item = document.createElement('div');
+            item.className = `devops-loader__tool ${stage.pos}`;
+            const name = document.createElement('span');
+            name.textContent = stage.tool;
+            const check = document.createElement('span');
+            check.className = 'devops-loader__tool-check';
+            check.textContent = '✓';
+            item.append(name, check);
+            toolsContainer.appendChild(item);
+            requestAnimationFrame(() => item.classList.add('visible'));
+          }
+          stageIndex = next;
+        }
+        if (raw < 1) requestAnimationFrame(tick);
+        else finish();
+      };
+      requestAnimationFrame(tick);
+    }
+  }
+
+  /* Mobile navigation */
   const menuBtn = document.getElementById('menuBtn');
   const nav = document.getElementById('nav');
+  if (menuBtn && nav) {
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+  }
 
-  menuBtn?.addEventListener('click', () => nav.classList.toggle('open'));
-  document.querySelectorAll('nav a').forEach(a =>
-    a.addEventListener('click', () => nav.classList.remove('open'))
-  );
-
-  /* ── Scroll-reveal (IntersectionObserver) ── */
-  const revealObserver = new IntersectionObserver(
-    entries => {
+  /* Scroll reveal with fallback */
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
+          observer.unobserve(entry.target);
         }
       });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-  );
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  /* ── Active nav indicator on scroll ── */
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('nav a[href^="#"]');
-
-  function updateActiveNav() {
-    const scrollY = window.scrollY + 120;
-    let currentId = '';
-
-    sections.forEach(section => {
-      if (section.offsetTop <= scrollY) {
-        currentId = section.id;
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-    });
+    }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach(el => observer.observe(el));
+  } else {
+    revealItems.forEach(el => el.classList.add('visible'));
   }
 
-  let navTicking = false;
+  /* Active navigation */
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('#nav a[href^="#"]');
+  const updateActiveNav = () => {
+    const y = window.scrollY + 140;
+    let active = '';
+    sections.forEach(section => { if (section.offsetTop <= y) active = section.id; });
+    navLinks.forEach(link => {
+      const selected = link.getAttribute('href') === `#${active}`;
+      link.classList.toggle('active', selected);
+      if (selected) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  let scrollQueued = false;
   window.addEventListener('scroll', () => {
-    if (!navTicking) {
-      requestAnimationFrame(() => {
-        updateActiveNav();
-        navTicking = false;
-      });
-      navTicking = true;
+    if (!scrollQueued) {
+      requestAnimationFrame(() => { updateActiveNav(); scrollQueued = false; });
+      scrollQueued = true;
     }
   }, { passive: true });
   updateActiveNav();
 
-  /* ── Cursor glow (desktop only, rAF throttled) ── */
+  /* Cursor glow */
   const glow = document.querySelector('.cursor-glow');
-  if (glow && !reducedMotion && window.matchMedia('(hover: hover)').matches) {
-    let glowX = 0, glowY = 0, glowRaf = false;
-
-    window.addEventListener('mousemove', e => {
-      glowX = e.clientX;
-      glowY = e.clientY;
-      if (!glowRaf) {
-        glowRaf = true;
+  if (glow && !reducedMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = 0, y = 0, queued = false;
+    window.addEventListener('pointermove', event => {
+      x = event.clientX; y = event.clientY;
+      if (!queued) {
+        queued = true;
         requestAnimationFrame(() => {
-          glow.style.left = glowX + 'px';
-          glow.style.top = glowY + 'px';
-          glowRaf = false;
+          glow.style.left = `${x}px`;
+          glow.style.top = `${y}px`;
+          queued = false;
         });
       }
     }, { passive: true });
-  } else if (glow) {
-    glow.style.display = 'none';
-  }
+  } else if (glow) glow.hidden = true;
 
-  /* ── Card tilt effect (rAF throttled) ── */
-  document.querySelectorAll('[data-tilt]').forEach(card => {
-    let tiltRaf = false;
+  /* Tilt cards */
+  if (!reducedMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      let queued = false;
+      card.addEventListener('pointermove', event => {
+        if (innerWidth < 850 || queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
+          queued = false;
+        });
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
 
-    card.addEventListener('mousemove', e => {
-      if (window.innerWidth < 850 || reducedMotion) return;
-      if (tiltRaf) return;
-      tiltRaf = true;
-
-      requestAnimationFrame(() => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform =
-          `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
-        tiltRaf = false;
+    document.querySelectorAll('.btn').forEach(button => {
+      button.addEventListener('pointermove', event => {
+        const rect = button.getBoundingClientRect();
+        button.style.setProperty('--mouse-x', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+        button.style.setProperty('--mouse-y', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+      }, { passive: true });
+      button.addEventListener('pointerleave', () => {
+        button.style.removeProperty('--mouse-x');
+        button.style.removeProperty('--mouse-y');
       });
-    }, { passive: true });
+    });
+  }
+})();
 
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
+
+/* Architecture section: Git Flow / Trunk-Based interactive tabs */
+(() => {
+  const tabs = [...document.querySelectorAll('.strategy-tab')];
+  const panels = {
+    gitflow: document.getElementById('gitflowPanel'),
+    trunk: document.getElementById('trunkPanel')
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      const selected = tab.dataset.strategy;
+
+      tabs.forEach(item => {
+        const active = item === tab;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-selected', String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+
+      Object.entries(panels).forEach(([key, panel]) => {
+        if (!panel) return;
+        panel.hidden = key !== selected;
+        panel.classList.toggle('active', key === selected);
+      });
+    });
+
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const nextIndex = event.key === 'ArrowRight'
+        ? (index + 1) % tabs.length
+        : (index - 1 + tabs.length) % tabs.length;
+      tabs[nextIndex].focus();
+      tabs[nextIndex].click();
     });
   });
 
-  /* ── Button magnetic hover (desktop only) ── */
-  if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.btn').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const r = btn.getBoundingClientRect();
-        const mx = ((e.clientX - r.left) / r.width) * 100;
-        const my = ((e.clientY - r.top) / r.height) * 100;
-        btn.style.setProperty('--mouse-x', mx + '%');
-        btn.style.setProperty('--mouse-y', my + '%');
-      }, { passive: true });
-
-      btn.addEventListener('mouseleave', () => {
-        btn.style.removeProperty('--mouse-x');
-        btn.style.removeProperty('--mouse-y');
-      });
+  document.querySelectorAll('.replay-flow').forEach(button => {
+    button.addEventListener('click', () => {
+      const panel = button.closest('.architecture-block')
+        ?.querySelector('.strategy-panel:not([hidden])');
+      const packet = panel?.querySelector('.flow-packet');
+      if (!packet) return;
+      const currentAnimation = getComputedStyle(packet).animation;
+      packet.style.animation = 'none';
+      void packet.offsetWidth;
+      packet.style.animation = currentAnimation;
     });
-  }
-
+  });
 })();
