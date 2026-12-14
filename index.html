@@ -50,7 +50,7 @@
   <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu">☰</button>
   <nav id="nav">
     <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <a href="#projects">Projects</a><a href="#architecture">Architecture</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
   </nav>
   <a class="nav-cta" href="#contact">Let's Talk ↗</a>
 </header>
@@ -79,7 +79,7 @@
     <div class="tech-marquee" aria-label="Technology stack">
       <div class="marquee-track">
         <span>AZURE</span><i>•</i><span>TERRAFORM</span><i>•</i><span>GITHUB ACTIONS</span><i>•</i>
-        <span>DEVSECOPS</span><i>•</i><span>DOCKER</span><i>•</i><span>REACT</span><i>•</i>
+        <span>DEVSECOPS</span><i>•</i><span>DOCKER</span><i>•</i><span>AZURE DEVOPS</span><i>•</i><span>REACT</span><i>•</i>
         <span>TYPESCRIPT</span><i>•</i><span>PROMPT ENGINEERING</span><i>•</i><span>AZURE</span><i>•</i><span>TERRAFORM</span><i>•</i>
         <span>GITHUB ACTIONS</span><i>•</i><span>DEVSECOPS</span>
       </div>
@@ -112,18 +112,18 @@
   <div class="about-grid">
     <div class="about-copy reveal">
       <p>
-        DevOps Engineer with hands-on experience automating CI/CD pipelines and
-        Azure infrastructure using Terraform, GitHub Actions and Azure DevOps.
+        B.Tech Computer Science student and DevOps Intern at DevOps Insiders, focused on
+        Azure infrastructure, reusable Terraform modules and automated CI/CD delivery.
       </p>
       <p>
-        I work with production-oriented Infrastructure as Code, Docker,
-        DevSecOps scanning, Microsoft Entra ID, RBAC, Azure Monitor and
-        Log Analytics. My goal is simple: make infrastructure repeatable,
-        deployments safer and operations easier to manage.
+        I build parameterised Azure DevOps pipelines, manage Terraform remote state,
+        and integrate security checks with tools such as Gitleaks, SonarQube,
+        tfsec, Checkov and TFLint. I also work with Docker, Linux, Azure networking,
+        Entra ID, RBAC, Azure Monitor and Grafana.
       </p>
     </div>
     <div class="stats reveal">
-      <div><strong>2025</strong><span>DevOps Internship Started</span></div>
+      <div><strong>2026</strong><span>DevOps Intern · July–Present</span></div>
       <div><strong>2027</strong><span>Expected Graduation</span></div>
       <div><strong>100+</strong><span>Events as Club Head 2025-2026</span></div>
       <div><strong>100+</strong><span>Events as Club Coordinator 2024-2025</span></div>
@@ -137,13 +137,14 @@
     <h2>The stack behind<br><span>my work.</span></h2>
   </div>
   <div class="skill-grid">
-    <article class="skill-card reveal"><b>01</b><h3>CI/CD & Containers</h3><p>GitHub Actions · Azure DevOps · Jenkins · Docker · Docker Compose · ACR · Kubernetes Basics · AKS Familiar · Helm Familiar</p></article>
+    <article class="skill-card reveal"><b>01</b><h3>CI/CD & Containers</h3><p>Azure DevOps YAML · GitHub Actions · Docker · Docker Compose · Container workflows · CI/CD automation</p></article>
     <article class="skill-card reveal"><b>02</b><h3>Infrastructure as Code</h3><p>Terraform · Terraform Modules · Variables & Outputs · tfvars · Azure Storage Backend · State Locking</p></article>
-    <article class="skill-card reveal"><b>03</b><h3>DevSecOps</h3><p>TFLint · tfsec · Checkov · Gitleaks · Trivy Familiar · SonarQube Familiar</p></article>
-    <article class="skill-card reveal"><b>04</b><h3>Azure & Networking</h3><p>Azure Portal · Azure CLI · ARM · Landing Zone · VNet · Subnets · NSG · UDR · Load Balancer · App Gateway · Bastion</p></article>
-    <article class="skill-card reveal"><b>05</b><h3>Identity & Monitoring</h3><p>Microsoft Entra ID · RBAC · Managed Identity · Azure Key Vault · Azure Monitor · Log Analytics</p></article>
-    <article class="skill-card reveal"><b>06</b><h3>OS & Development</h3><p>Ubuntu · Bash · PowerShell Basics · YAML · JSON · NGINX · Git · GitHub · Java · Python · JavaScript · TypeScript · PostgreSQL · MySQL · Supabase</p></article>
-    <article class="skill-card reveal"><b>07</b><h3>Prompt Engineering</h3><p>AI prompting · LLM workflows · AI-assisted development · structured prompts · code generation &amp; review · AI workflow automation</p></article>
+    <article class="skill-card reveal"><b>03</b><h3>DevSecOps</h3><p>Gitleaks · SonarQube · tfsec · Checkov · TFLint · TruffleHog · Trivy</p></article>
+    <article class="skill-card reveal"><b>04</b><h3>Azure & Networking</h3><p>Azure Portal · Azure CLI · Entra ID · Azure Policy · Management Groups · Landing Zones · VNet · Hub-Spoke · NSG · VPN Gateway · Private Endpoints · Private DNS · Key Vault · Storage Accounts · Azure SQL</p></article>
+    <article class="skill-card reveal"><b>05</b><h3>Identity & Monitoring</h3><p>Microsoft Entra ID · MFA · RBAC · Azure Key Vault · Azure Monitor · Log Analytics · Prometheus · Grafana</p></article>
+    <article class="skill-card reveal"><b>06</b><h3>OS & Development</h3><p>Linux (Ubuntu) · Bash · PowerShell · Git · GitHub · Azure Repos · YAML · Python · Java · JavaScript · TypeScript · PostgreSQL · MySQL · Supabase · NGINX</p></article>
+    <article class="skill-card reveal"><b>07</b><h3>Docker & Containers</h3><p>Docker images · Containers · Dockerfiles · Port mapping · Volumes · Container networking · Docker Compose fundamentals</p></article>
+     <article class="skill-card reveal"><b>08</b><h3>AI-Assisted Development</h3><p>Prompt engineering · LLM workflows · structured prompts · code generation and review</p></article>
   </div>
 </section>
 
@@ -162,13 +163,14 @@
       </div>
       <div class="icon-box">✦</div>
       <p class="project-type">AI · Azure · Terraform · Infrastructure</p>
-      <h3>AI-Powered Azure Infrastructure</h3>
+      <h3>AzureForge — AI-Powered Azure Infrastructure Automation</h3>
       <p>
-        An AI-powered Azure infrastructure provisioning platform designed around
-        Terraform. The planned flow includes infrastructure creation from
-        structured input, Terraform plan review/approval and automated apply.
+        Building a platform that converts infrastructure requirements into Terraform-ready
+        configuration and deployment files. The workflow includes validation, Terraform plan,
+        security scanning and a human approval gate before deployment, with Supabase-backed
+        multi-user access and deployment tracking.
       </p>
-      <div class="tags"><span>AI</span><span>Azure</span><span>Terraform</span><span>Terraform Plan</span><span>Automation</span></div>
+      <div class="tags"><span>React</span><span>Supabase</span><span>PostgreSQL</span><span>Terraform</span><span>Azure DevOps</span><span>Approval Workflow</span></div>
       <div class="progress"><span style="width:62%"></span></div>
       <small class="progress-label">Architecture & workflow in progress</small>
     </article>
@@ -203,8 +205,8 @@
     <div>
       <p class="project-type">Terraform · Azure · GitHub Actions · DevSecOps</p>
       <h3>Terraform Azure Infrastructure CI/CD Pipeline</h3>
-      <p>Production-grade Infrastructure as Code pipeline for Microsoft Azure with automated validation, security scanning, Terraform plan artifacts and controlled deployment after PR approval.</p>
-      <div class="tags"><span>Terraform</span><span>Azure</span><span>GitHub Actions</span><span>Entra ID</span><span>TFLint</span><span>tfsec</span><span>Checkov</span></div>
+      <p>Reusable Terraform modules provision Azure infrastructure through a CI/CD workflow covering Init, Validate, Plan, security scans and controlled Apply. Remote state is stored in Azure Storage, with Entra ID authentication and manual approval before deployment.</p>
+      <div class="tags"><span>Terraform</span><span>Azure</span><span>Azure DevOps</span><span>GitHub Actions</span><span>Docker</span><span>Entra ID</span><span>Gitleaks</span><span>SonarQube</span><span>tfsec</span><span>Checkov</span><span>TFLint</span></div>
       <a class="text-link" href="https://github.com/Abhishek3758sharma" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
     </div>
   </article>
@@ -214,24 +216,185 @@
     <div>
       <p class="project-type">React · TypeScript · Terraform · Azure · PostgreSQL</p>
       <h3>Green Eco Drycleaners</h3>
-      <p>Full-stack laundry management platform with booking, order tracking, payment verification and an admin dashboard, backed by modular Azure infrastructure and GitHub Actions CI/CD.</p>
-      <div class="tags"><span>React</span><span>TypeScript</span><span>Terraform</span><span>Azure</span><span>PostgreSQL</span><span>GitHub Actions</span></div>
+      <p>Full-stack laundry management application with booking, order tracking, payment verification and an admin dashboard, built with React, TypeScript, Supabase and PostgreSQL. Deployed on Linux with Nginx, with Terraform-based infrastructure and CI/CD.</p>
+      <div class="tags"><span>React</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>Terraform</span><span>Azure DevOps</span><span>Linux</span><span>Nginx</span><span>Docker</span></div>
       <a class="text-link" href="https://github.com/Abhishek3758sharma" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
     </div>
   </article>
 </section>
 
+
+<section class="section architecture" id="architecture">
+  <div class="section-heading reveal">
+    <p class="eyebrow">05 / DevOps & Azure Architecture</p>
+    <h2>Systems I can<br><span>design and explain.</span></h2>
+    <p class="architecture-intro">Interactive visual walkthroughs of branching strategies, Azure network connectivity and secure administration.</p>
+  </div>
+
+  <div class="architecture-block reveal">
+    <div class="architecture-heading">
+      <div><p class="project-type">AZURE DEVOPS · SOURCE CONTROL</p><h3>Branching strategies</h3></div>
+      <span class="architecture-badge">INTERACTIVE FLOW</span>
+    </div>
+    <div class="strategy-switch" role="tablist" aria-label="Choose branching strategy">
+      <button class="strategy-tab active" id="gitflowTab" role="tab" aria-selected="true" aria-controls="gitflowPanel" data-strategy="gitflow">Git Flow</button>
+      <button class="strategy-tab" id="trunkTab" role="tab" aria-selected="false" aria-controls="trunkPanel" data-strategy="trunk">Trunk-Based</button>
+    </div>
+
+    <div class="strategy-panel active" id="gitflowPanel" role="tabpanel" aria-labelledby="gitflowTab">
+      <div class="flow-caption"><strong>Git Flow</strong><span>Long-lived branches · controlled releases</span></div>
+      <div class="branch-canvas gitflow-canvas" aria-label="Git Flow branching diagram">
+        <div class="branch-label label-main">main</div>
+        <div class="branch-label label-develop">develop</div>
+        <div class="branch-label label-feature">feature/*</div>
+        <div class="branch-label label-release">release/*</div>
+        <div class="branch-label label-hotfix">hotfix/*</div>
+        <div class="branch-line main-line"></div>
+        <div class="branch-line develop-line"></div>
+        <div class="branch-line feature-line"></div>
+        <div class="branch-line release-line"></div>
+        <div class="branch-line hotfix-line"></div>
+        <div class="commit-track main-track"><i></i><i></i><i></i><i></i></div>
+        <div class="commit-track develop-track"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="commit-track feature-track"><i></i><i></i><i></i></div>
+        <div class="commit-track release-track"><i></i><i></i></div>
+        <div class="commit-track hotfix-track"><i></i><i></i></div>
+        <div class="merge-node merge-feature">PR</div><div class="merge-node merge-release">PR</div><div class="merge-node merge-hotfix">PR</div>
+        <div class="flow-packet packet-gitflow"></div>
+      </div>
+      <div class="flow-steps">
+        <span><b>01</b> feature/* → develop</span><span><b>02</b> release/* → main + develop</span><span><b>03</b> hotfix/* → main + develop</span>
+      </div>
+      <p class="architecture-note">Use feature branches for work, develop for integration, release branches for stabilisation, and hotfix branches for urgent production fixes. Protect main and require reviewed pull requests.</p>
+    </div>
+
+    <div class="strategy-panel" id="trunkPanel" role="tabpanel" aria-labelledby="trunkTab" hidden>
+      <div class="flow-caption"><strong>Trunk-Based Development</strong><span>Short-lived branches · frequent integration</span></div>
+      <div class="branch-canvas trunk-canvas" aria-label="Trunk-based development diagram">
+        <div class="branch-label trunk-label">main / trunk</div>
+        <div class="branch-label short-label short-one">short-lived branch</div>
+        <div class="branch-label short-label short-two">short-lived branch</div>
+        <div class="branch-line trunk-line"></div>
+        <div class="branch-line short-line-one"></div>
+        <div class="branch-line short-line-two"></div>
+        <div class="commit-track trunk-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="commit-track short-track-one"><i></i><i></i></div>
+        <div class="commit-track short-track-two"><i></i><i></i></div>
+        <div class="merge-node trunk-merge-one">PR</div><div class="merge-node trunk-merge-two">PR</div>
+        <div class="flow-packet packet-trunk"></div>
+      </div>
+      <div class="flow-steps">
+        <span><b>01</b> Branch briefly</span><span><b>02</b> Review + test PR</span><span><b>03</b> Merge to trunk often</span>
+      </div>
+      <p class="architecture-note">Developers integrate small changes into main frequently. Keep branches short-lived, use automated CI checks and feature flags for incomplete functionality. Releases are cut from a stable trunk.</p>
+    </div>
+    <button class="replay-flow" type="button">↻ Replay animation</button>
+  </div>
+
+  <div class="architecture-block reveal">
+    <div class="architecture-heading">
+      <div><p class="project-type">AZURE NETWORKING · PRIVATE CONNECTIVITY</p><h3>Private Endpoint vs Service Endpoint</h3></div>
+      <span class="architecture-badge">NETWORK DESIGN</span>
+    </div>
+    <div class="connectivity-grid">
+      <article class="connectivity-card">
+        <div class="connectivity-title"><span class="architecture-icon">⬡</span><div><h4>Private Endpoint</h4><small>Private IP in your VNet</small></div></div>
+        <div class="network-diagram private-diagram" aria-label="Private Endpoint traffic diagram">
+          <div class="net-vnet"><span>Spoke VNet</span><div class="net-vm">App VM</div><div class="net-pe">Private Endpoint<br><b>10.1.2.5</b></div></div>
+          <div class="net-link private-link"><i></i><span>Private IP path</span></div>
+          <div class="net-service">Azure PaaS<br><b>Storage / Key Vault</b></div>
+        </div>
+        <p>Maps a PaaS resource to a private IP address in your VNet through a network interface. Private DNS helps resolve the service FQDN to that private IP. Public network access can be disabled separately.</p>
+        <div class="tags"><span>Private IP</span><span>Private Link</span><span>Private DNS</span></div>
+      </article>
+      <article class="connectivity-card">
+        <div class="connectivity-title"><span class="architecture-icon">⇢</span><div><h4>Service Endpoint</h4><small>VNet identity to Azure service</small></div></div>
+        <div class="network-diagram service-diagram" aria-label="Service Endpoint traffic diagram">
+          <div class="net-vnet"><span>Subnet</span><div class="net-vm">App VM</div><div class="service-endpoint-chip">Service Endpoint<br><b>Microsoft.Storage</b></div></div>
+          <div class="net-link service-link"><i></i><span>Azure backbone</span></div>
+          <div class="net-service">Azure PaaS<br><b>Storage Account</b></div>
+        </div>
+        <p>Extends the subnet's VNet identity to an Azure service over the Azure backbone. The service still uses its public endpoint; configure the resource firewall to allow the selected subnet.</p>
+        <div class="tags"><span>Subnet scope</span><span>Service firewall</span><span>Public endpoint</span></div>
+      </article>
+    </div>
+    <p class="architecture-note important-note">Key distinction: a Service Endpoint does not give the PaaS resource a private IP in your VNet. A Private Endpoint does.</p>
+  </div>
+
+  <div class="architecture-block reveal">
+    <div class="architecture-heading">
+      <div><p class="project-type">AZURE NETWORK TOPOLOGY</p><h3>Hub-and-Spoke model</h3></div>
+      <span class="architecture-badge">CENTRALISED NETWORK</span>
+    </div>
+    <div class="hub-spoke-diagram" aria-label="Hub and spoke network diagram">
+      <div class="hub-internet">Internet / On-premises</div>
+      <div class="hub-connection"><i></i></div>
+      <div class="hub-vnet">
+        <div class="hub-title">HUB VNet</div>
+        <div class="hub-services">
+          <span>Azure Firewall</span><span>VPN / ExpressRoute Gateway</span><span>Azure Bastion</span><span>Shared DNS</span>
+        </div>
+      </div>
+      <div class="spoke-connectors"><i></i><i></i><i></i></div>
+      <div class="spoke-row">
+        <div class="spoke"><b>Spoke 1</b><span>Production workloads</span><small>VNet peering</small></div>
+        <div class="spoke"><b>Spoke 2</b><span>Development workloads</span><small>VNet peering</small></div>
+        <div class="spoke"><b>Spoke 3</b><span>Data / Private services</span><small>VNet peering</small></div>
+      </div>
+      <div class="hub-packet"></div>
+    </div>
+    <p class="architecture-note">The hub centralises shared connectivity and security services. Spokes isolate workloads by environment or application and connect to the hub through VNet peering. Peering is not transitive by default; route traffic through the hub using appropriate routing and firewall configuration.</p>
+  </div>
+
+  <div class="architecture-two-col">
+    <article class="architecture-block reveal">
+      <div class="architecture-heading compact-heading"><div><p class="project-type">SECRETS MANAGEMENT</p><h3>Azure Key Vault</h3></div><span class="architecture-icon">▣</span></div>
+      <div class="security-flow">
+        <div class="security-node">App / VM / Pipeline</div><div class="security-arrow"><i></i><span>Managed Identity / Entra ID</span></div>
+        <div class="security-node vault-node">Azure Key Vault<br><small>Secrets · Keys · Certificates</small></div>
+        <div class="security-arrow"><i></i><span>Authorised secret access</span></div>
+        <div class="security-node">Application uses secret</div>
+      </div>
+      <p>Store secrets, keys and certificates centrally. Prefer Managed Identity and Azure RBAC, apply least privilege, enable diagnostics and avoid hardcoding credentials in source code or pipeline YAML.</p>
+      <div class="tags"><span>Managed Identity</span><span>RBAC</span><span>Secrets</span><span>Audit logs</span></div>
+    </article>
+
+    <article class="architecture-block reveal">
+      <div class="architecture-heading compact-heading"><div><p class="project-type">SECURE ADMIN ACCESS</p><h3>Azure Bastion</h3></div><span class="architecture-icon">⌑</span></div>
+      <div class="security-flow bastion-flow">
+        <div class="security-node">Admin browser</div><div class="security-arrow"><i></i><span>HTTPS / TLS</span></div>
+        <div class="security-node bastion-node">Azure Bastion<br><small>Hub / VNet access</small></div>
+        <div class="security-arrow"><i></i><span>Private RDP / SSH</span></div>
+        <div class="security-node">Private VM<br><small>No public VM IP required</small></div>
+      </div>
+      <p>Connect to VMs over RDP or SSH through the Azure portal using Bastion. The VM can remain on a private IP without exposing RDP/SSH directly to the internet.</p>
+      <div class="tags"><span>RDP</span><span>SSH</span><span>Private VM</span><span>HTTPS</span></div>
+    </article>
+  </div>
+  <p class="architecture-disclaimer">Conceptual learning diagrams. Actual Azure deployments also depend on subnet sizing, NSGs, UDRs, DNS, firewall rules, identity permissions and service-specific configuration.</p>
+</section>
+
 <section class="section experience" id="experience">
   <div class="section-heading reveal">
-    <p class="eyebrow">05 / Experience</p>
+    <p class="eyebrow">06 / Experience</p>
     <h2>From infrastructure<br><span>to leadership.</span></h2>
   </div>
   <div class="timeline">
     <div class="timeline-item reveal">
-      <span class="timeline-dot"></span>
-      <div><p>Dec 2025 — Present</p><h3>DevOps Intern</h3><span>DevOps Insiders · Remote</span>
-      <p>Automated Azure infrastructure with reusable Terraform modules, implemented Azure Landing Zone architecture, remote state and state locking, built Azure DevOps/GitHub Actions CI/CD, configured Entra ID RBAC and monitored infrastructure with Azure Monitor and Log Analytics.</p></div>
-    </div>
+       <span class="timeline-dot"></span>
+       <div>
+         <p>July 2026 — Present</p>
+         <h3>DevOps Intern</h3>
+         <span>DevOps Insiders</span>
+         <ul class="experience-points">
+           <li>Building reusable Terraform child modules in a Git-based workflow to improve infrastructure code reusability and maintainability.</li>
+           <li>Contributed to Terraform optimisation that reduced storage usage and infrastructure provisioning time.</li>
+           <li>Wrote parameterised Azure DevOps YAML pipelines for Development, Staging and Production, using parameters, variables and parallel jobs to reduce repeated configuration.</li>
+           <li>Integrated Gitleaks, SonarQube, tfsec, Checkov and TFLint security and code-quality checks into the CI/CD workflow.</li>
+           <li>Worked with Terraform remote state and Microsoft Entra ID access controls; used Azure Monitor, Log Analytics and Grafana to monitor infrastructure and troubleshoot deployment issues.</li>
+         </ul>
+       </div>
+     </div>
     <div class="timeline-item reveal">
       <span class="timeline-dot"></span>
       <div><p>2023 — Present</p><h3>Club Head — Stage Management Team</h3><span>Galgotias University Student Council · Greater Noida</span>
@@ -240,29 +403,27 @@
     <div class="timeline-item reveal">
       <span class="timeline-dot"></span>
       <div><p>2023 — 2027</p><h3>Bachelor of Technology — Computer Science & Engineering</h3><span>Galgotias University · Greater Noida</span>
-      <p>Building foundations in software engineering, cloud computing, networking, databases and algorithms.</p></div>
+      <p>B.Tech in Computer Science and Engineering · CGPA 7.12/10 · Expected graduation June 2027.</p></div>
     </div>
   </div>
 </section>
 
 <section class="section certifications">
   <div class="section-heading reveal">
-    <p class="eyebrow">06 / Certifications</p>
+    <p class="eyebrow">07 / Certifications</p>
     <h2>Learning never<br><span>stops.</span></h2>
   </div>
   <div class="cert-grid reveal">
+    <div>Database Design <span>Oracle Academy · Oct 2024</span></div>
+    <div>Design Thinking <span>NPTEL</span></div>
     <div>Git & GitHub <span>Version Control</span></div>
-    <div>Oracle SQL <span>Completed</span></div>
-    <div>MySQL for Beginners <span>Completed</span></div>
-    <div>DSA — Graphs & DP <span>Completed</span></div>
-    <div>Microsoft Azure Fundamentals <span>Pursuing · AZ-900</span></div>
   </div>
 </section>
 
 <section class="section contact" id="contact">
   <div class="contact-box reveal">
     <div>
-      <p class="eyebrow">07 / Contact</p>
+      <p class="eyebrow">08 / Contact</p>
       <h2>Let's build something<br><span>reliable.</span></h2>
       <p>I'm currently open to DevOps, Cloud and Azure-focused opportunities.</p>
           <div class="contact-details">
